@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦率的血翼蝠5801的春节祝福</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="background-decoration">
+        <div class="clouds">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+        </div>
+        <div class="lanterns">
+            <div class="lantern-emoji">🏮</div>
+            <div class="lantern-emoji">🏮</div>
+            <div class="lantern-emoji">🏮</div>
+            <div class="lantern-emoji">🏮</div>
+        </div>
+        <div class="fireworks"></div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 标题部分 -->
+        <header class="header">
+            <div class="avatar-container">
+                <img src="Head.png" alt="坦率的血翼蝠5801" class="avatar">
+            </div>
+            <h1>坦率的血翼蝠5801的春节祝福</h1>
+            <p class="subtitle">2026年新春快乐</p>
+        </header>
+
+        <!-- 祝福内容 -->
+        <main class="content">
+            <div class="blessing-card">
+                <div class="card-content">
+                    <h2>新春大吉</h2>
+                    <p>亲爱的朋友们：</p>
+                    <p>在这辞旧迎新的美好时刻，坦率的血翼蝠5801衷心祝愿大家：</p>
+                    <ul class="wishes-list">
+                        <li>新春快乐，万事如意</li>
+                        <li>阖家幸福，身体健康</li>
+                        <li>事业有成，财源广进</li>
+                        <li>心想事成，美梦成真</li>
+                    </ul>
+                    <p>愿新的一年里，我们都能收获更多的快乐与幸福，</p>
+                    <p>共同创造更加美好的未来！</p>
+                    <p class="signature">坦率的血翼蝠5801</p>
+                    <p class="year">2026年春节</p>
+                </div>
+            </div>
+
+            <!-- 春节元素展示 -->
+            <div class="spring-elements">
+                <div class="element">
+                    <div class="fu-character">福</div>
+                    <div class="element-label">福气满满</div>
+                </div>
+                <div class="element">
+                    <div class="chinese-knot"></div>
+                    <div class="element-label">吉祥如意</div>
+                </div>
+                <div class="element">
+                    <div class="red-envelope"></div>
+                    <div class="element-label">红包拿来</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2026 坦率的血翼蝠5801的春节祝福网站</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript 用于动画效果 -->
+    <script>
+        // 烟花效果
+        function createFireworks() {
+            const fireworksContainer = document.querySelector('.fireworks');
+            
+            setInterval(() => {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                firework.style.left = Math.random() * 100 + '%';
+                firework.style.animationDelay = Math.random() * 2 + 's';
+                fireworksContainer.appendChild(firework);
+                
+                setTimeout(() => {
+                    firework.remove();
+                }, 2000);
+            }, 1000);
+        }
+
+        // 灯笼摇摆效果
+        function animateLanterns() {
+            const lanterns = document.querySelectorAll('.lantern');
+            lanterns.forEach((lantern, index) => {
+                lantern.style.animationDelay = index * 0.5 + 's';
+            });
+        }
+
+        // 页面加载完成后执行动画
+        window.addEventListener('load', () => {
+            createFireworks();
+            animateLanterns();
+        });
+    </script>
+</body>
+</html>

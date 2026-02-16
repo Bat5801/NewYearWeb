@@ -1,0 +1,728 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 基础样式 */
+body {
+    font-family: 'SimSun', '宋体', serif;
+    background: linear-gradient(to bottom, #f9f0e6, #ffe6e6);
+    color: #333;
+    overflow-x: hidden;
+    line-height: 1.6;
+    position: relative;
+}
+
+/* 祥云装饰 */
+.clouds {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: cloud-float 30s linear infinite;
+}
+
+.cloud:nth-child(1) {
+    width: 100px;
+    height: 60px;
+    top: 20%;
+    left: -100px;
+    animation-duration: 35s;
+}
+
+.cloud:nth-child(2) {
+    width: 150px;
+    height: 80px;
+    top: 40%;
+    left: -150px;
+    animation-duration: 45s;
+    animation-delay: 10s;
+}
+
+.cloud:nth-child(3) {
+    width: 120px;
+    height: 70px;
+    top: 60%;
+    left: -120px;
+    animation-duration: 40s;
+    animation-delay: 5s;
+}
+
+@keyframes cloud-float {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100vw);
+    }
+}
+
+/* 背景装饰 */
+.background-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* 灯笼样式 */
+.lanterns {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.lantern-emoji {
+    position: absolute;
+    font-size: 4rem;
+    animation: lantern-swing 4s ease-in-out infinite alternate;
+    text-shadow: 0 0 20px rgba(255, 77, 77, 0.8);
+}
+
+.lantern-emoji:nth-child(1) {
+    top: 10%;
+    left: 10%;
+}
+
+.lantern-emoji:nth-child(2) {
+    top: 15%;
+    right: 15%;
+}
+
+.lantern-emoji:nth-child(3) {
+    top: 20%;
+    left: 30%;
+}
+
+.lantern-emoji:nth-child(4) {
+    top: 25%;
+    right: 25%;
+}
+
+/* 灯笼摇摆动画 */
+@keyframes lantern-swing {
+    0% {
+        transform: rotate(-5deg) scale(1);
+    }
+    100% {
+        transform: rotate(5deg) scale(1.1);
+    }
+}
+
+/* 烟花效果 */
+.fireworks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.firework {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ffd700;
+    border-radius: 50%;
+    animation: firework-explode 2s ease-out forwards;
+}
+
+@keyframes firework-explode {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(2);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* 主容器 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    padding: 40px 0;
+    position: relative;
+}
+
+/* 头像样式 */
+.avatar-container {
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    animation: avatar-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes avatar-glow {
+    0% {
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+        transform: scale(1);
+    }
+    100% {
+        box-shadow: 0 0 50px rgba(255, 215, 0, 1);
+        transform: scale(1.05);
+    }
+}
+
+.header h1 {
+    font-size: 3rem;
+    color: #cc0000;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+    font-weight: bold;
+    animation: title-bounce 1s ease-out;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #ff6600;
+    font-style: italic;
+    animation: subtitle-fade 1.5s ease-out;
+}
+
+@keyframes title-bounce {
+    0% {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    70% {
+        transform: translateY(10px);
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes subtitle-fade {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* 内容部分 */
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+/* 祝福卡片 */
+.blessing-card {
+    background: linear-gradient(to bottom, #fff9f0, #fff0e6);
+    border: 4px solid #ffd700;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(204, 0, 0, 0.2);
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    animation: card-appear 1.5s ease-out;
+}
+
+@keyframes card-appear {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.blessing-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, #cc0000, #ffd700, #cc0000);
+}
+
+/* 卡片角落装饰 */
+.blessing-card::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 80px;
+    height: 80px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><path d="M0,0 L80,0 L80,80 L0,80 Z" fill="none" stroke="%23ffd700" stroke-width="2"/><path d="M0,0 L80,80" stroke="%23ffd700" stroke-width="2"/><path d="M80,0 L0,80" stroke="%23ffd700" stroke-width="2"/></svg>') no-repeat center;
+    opacity: 0.5;
+}
+
+.card-content h2 {
+    font-size: 2.5rem;
+    color: #cc0000;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-family: 'STKaiti', 'KaiTi', serif;
+    animation: title-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes title-glow {
+    0% {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    100% {
+        text-shadow: 0 0 20px rgba(204, 0, 0, 0.8);
+    }
+}
+
+.card-content p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.wishes-list {
+    list-style: none;
+    margin: 30px 0;
+    padding: 0;
+}
+
+.wishes-list li {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+    position: relative;
+    padding: 10px 20px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 20px;
+    border: 1px solid #ffd700;
+    animation: wish-item-appear 0.5s ease-out forwards;
+}
+
+.wishes-list li:nth-child(1) { animation-delay: 0.2s; }
+.wishes-list li:nth-child(2) { animation-delay: 0.4s; }
+.wishes-list li:nth-child(3) { animation-delay: 0.6s; }
+.wishes-list li:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes wish-item-appear {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.wishes-list li::before {
+    content: '🧧';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+}
+
+.signature {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #cc0000;
+    margin-top: 30px;
+    font-family: 'STKaiti', 'KaiTi', serif;
+}
+
+.year {
+    font-size: 1.1rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* 春节元素展示 */
+.spring-elements {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+}
+
+.element {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    animation: element-appear 1s ease-out forwards;
+}
+
+.element:nth-child(1) { animation-delay: 1s; }
+.element:nth-child(2) { animation-delay: 1.2s; }
+.element:nth-child(3) { animation-delay: 1.4s; }
+
+@keyframes element-appear {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 福字样式 */
+.fu-character {
+    font-size: 4rem;
+    color: #cc0000;
+    background: linear-gradient(to bottom, #ffd700, #ffed4e);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    transform: rotate(15deg);
+    animation: fu-spin 4s ease-in-out infinite alternate;
+    font-family: 'STKaiti', 'KaiTi', serif;
+    border: 3px solid #cc0000;
+}
+
+@keyframes fu-spin {
+    0% {
+        transform: rotate(15deg) scale(1);
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    }
+    100% {
+        transform: rotate(25deg) scale(1.1);
+        box-shadow: 0 0 50px rgba(255, 215, 0, 1);
+    }
+}
+
+/* 中国结样式 */
+.chinese-knot {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(to bottom, #cc0000, #990000);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 30px rgba(204, 0, 0, 0.8);
+    animation: knot-pulse 2s ease-in-out infinite alternate;
+    border: 3px solid #ffd700;
+}
+
+.chinese-knot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    border: 3px solid #ffd700;
+    border-radius: 50%;
+}
+
+.chinese-knot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: #ffd700;
+    border-radius: 50%;
+}
+
+@keyframes knot-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 30px rgba(204, 0, 0, 0.8);
+    }
+    100% {
+        transform: scale(1.1);
+        box-shadow: 0 0 50px rgba(204, 0, 0, 1);
+    }
+}
+
+/* 红包样式 */
+.red-envelope {
+    width: 120px;
+    height: 90px;
+    background: linear-gradient(to bottom, #cc0000, #990000);
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 0 30px rgba(204, 0, 0, 0.8);
+    animation: envelope-float 3s ease-in-out infinite alternate;
+    border: 3px solid #ffd700;
+}
+
+.red-envelope::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px;
+    height: 15px;
+    background: #ffd700;
+    border-radius: 5px 5px 0 0;
+}
+
+.red-envelope::after {
+    content: '恭喜发财';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffd700;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-align: center;
+    font-family: 'STKaiti', 'KaiTi', serif;
+}
+
+@keyframes envelope-float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+/* 元素标签 */
+.element-label {
+    font-size: 1rem;
+    color: #cc0000;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 5px;
+}
+
+/* 页脚样式 */
+.footer {
+    text-align: center;
+    margin-top: 80px;
+    padding: 30px 0;
+    color: #cc0000;
+    font-size: 1rem;
+    border-top: 2px solid #ffd700;
+    background: rgba(255, 249, 240, 0.8);
+    border-radius: 20px 20px 0 0;
+    animation: footer-appear 1.5s ease-out forwards;
+}
+
+@keyframes footer-appear {
+    0% {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    /* 头像响应式 */
+    .avatar {
+        width: 120px;
+        height: 120px;
+    }
+
+    .blessing-card {
+        padding: 20px;
+        margin: 0 10px;
+    }
+
+    .card-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .card-content p {
+        font-size: 1rem;
+    }
+
+    .wishes-list li {
+        font-size: 1rem;
+        padding: 8px 15px;
+    }
+
+    .spring-elements {
+        gap: 40px;
+    }
+
+    .fu-character,
+    .chinese-knot {
+        width: 100px;
+        height: 100px;
+    }
+
+    .red-envelope {
+        width: 100px;
+        height: 80px;
+    }
+
+    .fu-character {
+        font-size: 3rem;
+    }
+
+    .lantern-emoji {
+        font-size: 3rem;
+    }
+
+    .element-label {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    /* 头像响应式 */
+    .avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .blessing-card {
+        padding: 15px;
+    }
+
+    .card-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .card-content p {
+        font-size: 0.9rem;
+    }
+
+    .wishes-list li {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+
+    .spring-elements {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .element {
+        margin-bottom: 20px;
+    }
+
+    .fu-character,
+    .chinese-knot {
+        width: 90px;
+        height: 90px;
+    }
+
+    .red-envelope {
+        width: 90px;
+        height: 70px;
+    }
+
+    .fu-character {
+        font-size: 2.5rem;
+    }
+
+    .lantern-emoji {
+        font-size: 2rem;
+    }
+
+    .element-label {
+        font-size: 0.8rem;
+    }
+}
+
+/* 额外的装饰效果 */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23ffd700" opacity="0.3"/></svg>');
+    background-repeat: repeat;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cc0000;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #990000;
+}
